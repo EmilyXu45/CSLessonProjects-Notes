@@ -1,8 +1,6 @@
 # Part 1: Monsters into two separate arrays (One for computer, one for the user)
 #   Create the cards
 #   Load them into the arrays
-# Part 2
-#
 
 # Initialise the game: ask the user how many rounds they want to play
 # Initialise the lives_count to depending on the round, if round < 10, lives = 3, if lives > 10 and lives < 20 lives = 5, else lives = 7

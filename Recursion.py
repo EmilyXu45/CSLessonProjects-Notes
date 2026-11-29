@@ -74,7 +74,6 @@ def gray(n):
 bits = int(input("Bits: "))
 print(gray(bits))
 
-'''
 move_counter = 0
 def hanoi(disk, start, helper, end):
     # Global variable so that it can be modified in the function and used outside too
@@ -97,3 +96,16 @@ def hanoi(disk, start, helper, end):
 
 hanoi(3, "A", "B", "C")
 print("Total number of moves: ", move_counter)
+
+def linear_search(list, index, target):
+    if index > len(list):
+        return -1
+    if list[index] == target:
+        return index
+    return linear_search(list, index+1, target)
+
+list = [3,5,67,2,41,56]
+position = linear_search(list, 0, 41)
+print(f"found at position: {position}")
+'''
+

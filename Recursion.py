@@ -107,5 +107,36 @@ def linear_search(list, index, target):
 list = [3,5,67,2,41,56]
 position = linear_search(list, 0, 41)
 print(f"found at position: {position}")
+
+
+# Denary to Binary
+def denary_to_binary(n):
+    if n ==0:
+        return ""
+    else:
+        return denary_to_binary(n//2) + str(n%2)
+
+result = denary_to_binary(13)
+print(result)
+
+
+# Binary to Denary
+def binary_to_denary(binary_str):
+    if binary_str == "":
+        return 0
+    else:
+        # Starting from the last bit
+        last_bit = int(binary_str[-1])
+        # Remove the last bit from the binary string
+        remain_str = binary_str[:-1]
+        return binary_to_denary(remain_str)*2 + last_bit
+
+result = binary_to_denary("1101")
+print(result)
 '''
+
+# RPN Calculator
+# Palindrome
+# Sum
+# Reverse Linked List
 

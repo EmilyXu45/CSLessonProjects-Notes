@@ -1,29 +1,45 @@
-Stack = [None for i in range(10)] # Setting up a stack for 10 slots
-BasePointer = 0 #0 because the list starts on index 0, this is the bottom of the stack, this should be constant
-TopPointer = BasePointer - 1 # The stack is initially empty, when the first item is pushed in, the TopPointer will move from -1 to 0, which will point to the first item
-StackFull = len(Stack)-1 # This indicates the last available position (NOT the size of the stack)
+stack = [None for i in range (10)]
+TopPointer = -1
+BasePointer = 0
+StackFull = 3
 
 def push(item):
-    global TopPointer, Stack # only the variables/pointers/lists that changes in the procedure
-    if TopPointer < StackFull: # The stack still has space; the last position has not been reached
-        Stack[TopPointer + 1]= item # Add the data
-        TopPointer += 1 # Update the pointer
-        print (item, "pushed")
+    global TopPointer, stack
+    if TopPointer < StackFull -1:
+        TopPointer +=1
+        stack[TopPointer] = item
     else:
-        print ("Stack is full, cannot push")
+        print("Stack is full")
 
 def pop():
-    global TopPointer, Stack
-    if BasePointer <= TopPointer: # Check whether the stack contains at least 1 item, if the TopPointer is above the BasePointer then the stack is not empty
-        item_removed = Stack[TopPointer] # Store the value that is going to be removed
-        Stack[TopPointer] = None # Replace the value with an empty slot
-        TopPointer -= 1 # Move the TopPointer so that it points to the previous value
-        print(item_removed, "popped")
+    global TopPointer, BasePointer, stack
+    if TopPointer < BasePointer:
+        print("Stack is empty; cannot pop")
+        return None
     else:
-        print("Stack is empty, cannot pop")
+        value = stack[TopPointer]
+        stack[TopPointer] = None
+        TopPointer -=1
+        return value
 
-for i in range (10):
-    push(i)
-pop()
-pop()
-print(Stack)
+def peek():
+    global TopPointer, stack
+    return stack[TopPointer]
+
+push(10)
+push(20)
+push(30)
+print(stack[TopPointer])
+push(40)
+
+pop_value = pop()
+print(pop_value)
+pop_value = pop()
+print(pop_value)
+pop_value = pop()
+print(pop_value)
+pop_value = pop()
+print(pop_value)
+push(50)
+push(60)
+print(stack[TopPointer])

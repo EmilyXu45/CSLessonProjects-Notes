@@ -62,7 +62,6 @@ def initialisation():
     StartPointer = -1
     HeapStartPointer = 0
 
-
 def InsertAtBeginning(Value):
     global StartPointer, HeapStartPointer, DataList, PointerList
     if HeapStartPointer == NullPointer:
@@ -102,36 +101,75 @@ def FindNode(Data):
             ThisNodePointer = PointerList[ThisNodePointer]
     return NullPointer
 
+def DeleteNode(Value):
+    global StartPointer, HeapStartPointer, DataList, PointerList
+    #Check if list is empty
+    if StartPointer == NullPointer:
+        print("List is empty; Cannot delete node")
+    else:
+        ThisNodePointer = StartPointer
+        #while the final node has not been reached (ThisNodePointer would be -1 either at the start or end) AND node with value has not been found.
+        while ThisNodePointer != NullPointer and DataList[ThisNodePointer] != Value:
+            #Store the pointer of the node before the one to be deleted
+            PrevNodePointer = ThisNodePointer
+            #Pointer moves to the next node to search
+            ThisNodePointer = PointerList[ThisNodePointer]
+        #The end of list is reached
+        if ThisNodePointer == NullPointer:
+            print(f"Node with value {Value} is not found")
+        else:
+            if ThisNodePointer == StartPointer:
+                DataList[ThisNodePointer] = None
+                StartPointer = PointerList[ThisNodePointer]
+            else:
+                DataList[ThisNodePointer] = None
+                PointerList[PrevNodePointer] = PointerList[ThisNodePointer]
+
+            PointerList[ThisNodePointer] = HeapStartPointer
+            HeapStartPointer = ThisNodePointer
+
+
+
+# initialisation()
+# print(DataList)
+# print(PointerList)
+# InsertAtBeginning(10)
+# InsertAtBeginning(20)
+# InsertAtBeginning(30)
+# print(DataList)
+# print(PointerList)
+# print(StartPointer)
+# print(HeapStartPointer)
+#
+# InsertAtEnd(50)
+# InsertAtEnd(60)
+# InsertAtEnd(70)
+# print(DataList)
+# print(PointerList)
+# print(StartPointer)
+# print(HeapStartPointer)
+#
+# InsertAtBeginning(80)
+# InsertAtBeginning(90)
+# InsertAtEnd(100)
+# InsertAtEnd(110)
+# InsertAtEnd(120)
+# print(DataList)
+# print(PointerList)
+# print(StartPointer)
+# print(HeapStartPointer)
+#
+# Value = FindNode(60)
+# print(Value)
+# Value = FindNode(40)
+# print(Value)
+
 initialisation()
-print(DataList)
-print(PointerList)
 InsertAtBeginning(10)
-InsertAtBeginning(20)
 InsertAtBeginning(30)
+InsertAtBeginning(20)
+DeleteNode(30)
 print(DataList)
 print(PointerList)
-print(StartPointer)
-print(HeapStartPointer)
-
-InsertAtEnd(50)
-InsertAtEnd(60)
-InsertAtEnd(70)
-print(DataList)
-print(PointerList)
-print(StartPointer)
-print(HeapStartPointer)
-
-InsertAtBeginning(80)
-InsertAtBeginning(90)
-InsertAtEnd(100)
-InsertAtEnd(110)
-InsertAtEnd(120)
-print(DataList)
-print(PointerList)
-print(StartPointer)
-print(HeapStartPointer)
-
-Value = FindNode(60)
-print(Value)
-Value = FindNode(40)
-print(Value)
+print(f"List Start Pointer: {StartPointer}")
+print(f"Heap Start Pointer: {HeapStartPointer}")

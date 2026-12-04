@@ -91,6 +91,32 @@ def InsertAtEnd(Value):
                 ThisNodePointer = PointerList[ThisNodePointer]
             PointerList[ThisNodePointer] = NewNodePointer
 
+def InsertNode(Value):
+    global StartPointer, HeapStartPointer, DataList, PointerList
+    if HeapStartPointer == NullPointer:
+        print("List is full; Cannot add")
+        return
+    else:
+        NewNodePointer = HeapStartPointer
+        HeapStartPointer = PointerList[HeapStartPointer]
+        DataList[NewNodePointer] = Value
+
+        PrevNodePointer = NullPointer
+        ThisNodePointer = StartPointer
+
+        #Value > DataList[ThisNodePointer] because we are inserting Value in front; if Value is bigger then we have to traverse to the next node
+        while ThisNodePointer != NullPointer and Value > DataList[ThisNodePointer]:
+            PrevNodePointer = ThisNodePointer
+            ThisNodePointer = PointerList[ThisNodePointer]
+
+        if PrevNodePointer == NullPointer:
+            StartPointer = NewNodePointer
+            PointerList[NewNodePointer] = ThisNodePointer
+        else:
+            PointerList[PrevNodePointer] = NewNodePointer
+            PointerList[NewNodePointer]= ThisNodePointer
+
+
 def FindNode(Data):
     global StartPointer, HeapStartPointer, DataList, PointerList
     ThisNodePointer = StartPointer
@@ -128,6 +154,24 @@ def DeleteNode(Value):
             PointerList[ThisNodePointer] = HeapStartPointer
             HeapStartPointer = ThisNodePointer
 
+def OutputLinkedList():
+    global StartPointer, ThisNodePointer, DataList, PointerList
+    ThisNodePointer = StartPointer
+    if ThisNodePointer != NullPointer:
+        while ThisNodePointer != NullPointer:
+            print(f"{DataList[ThisNodePointer]}")
+            ThisNodePointer = PointerList[ThisNodePointer]
+    else:
+        print(f"List is empty")
+
+def ReverseLinkedList(CurrentPointer):
+    global StartPointer, ThisNodePointer, DataList, PointerList
+
+    if CurrentPointer == NullPointer:
+        return
+    else:
+        ReverseLinkedList(PointerList[CurrentPointer])
+        print(f"{DataList[CurrentPointer]}")
 
 
 # initialisation()
@@ -164,12 +208,28 @@ def DeleteNode(Value):
 # Value = FindNode(40)
 # print(Value)
 
+# initialisation()
+# InsertAtBeginning(10)
+# InsertAtBeginning(30)
+# InsertAtBeginning(20)
+# DeleteNode(30)
+# print(DataList)
+# print(PointerList)
+# print(f"List Start Pointer: {StartPointer}")
+# print(f"Heap Start Pointer: {HeapStartPointer}")
+
 initialisation()
-InsertAtBeginning(10)
-InsertAtBeginning(30)
-InsertAtBeginning(20)
-DeleteNode(30)
+InsertNode(10)
+InsertNode(20)
+InsertNode(5)
+InsertNode(30)
 print(DataList)
 print(PointerList)
 print(f"List Start Pointer: {StartPointer}")
 print(f"Heap Start Pointer: {HeapStartPointer}")
+print(f"Linked List:")
+OutputLinkedList()
+print()
+# Must use StartPointer because after all linked-list manipulations, the start position have changed. So to start from the very start of the linked list, we must use the StartPointer
+print(f"Reversed List:")
+ReverseLinkedList(StartPointer)

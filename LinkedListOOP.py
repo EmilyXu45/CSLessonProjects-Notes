@@ -1,3 +1,5 @@
+from LinkedList import ReverseLinkedList
+
 NullPointer = -1
 Size = 10
 
@@ -5,10 +7,10 @@ Size = 10
 # def InsertBeginning() ✅
 # def InsertEnd() ✅
 # def InsertNode() ✅
-# def FindNode()
-# def DeleteNode()
+# def FindNode() ✅
+# def DeleteNode() ✅
 # def OutputLinkedList() ✅
-# def OutputReverseLinkedList()
+# def OutputReverseLinkedList() ✅
 
 class Node:
     def __init__(self, Data=None, Pointer=NullPointer):
@@ -65,7 +67,7 @@ class LinkedList:
             # If list not empty, find the last node, change the pointer of the last node to point to the new node.
             else:
                 ThisNodePointer = self.__StartPointer
-                while ThisNodePointer != NullPointer:
+                while self.__LinkedList[ThisNodePointer].getPointer() != NullPointer:
                     ThisNodePointer = self.__LinkedList[ThisNodePointer].getPointer()
                 self.__LinkedList[ThisNodePointer].setPointer(NewNodePointer)
 
@@ -85,7 +87,7 @@ class LinkedList:
             PrevNodePointer = NullPointer
             ThisNodePointer = self.__StartPointer
 
-            while self.__StartPointer != NullPointer and Value > self.__LinkedList[ThisNodePointer].getData():
+            while ThisNodePointer != NullPointer and Value > self.__LinkedList[ThisNodePointer].getData():
                 PrevNodePointer = ThisNodePointer
                 ThisNodePointer = self.__LinkedList[ThisNodePointer].getPointer()
 
@@ -96,8 +98,41 @@ class LinkedList:
                 self.__LinkedList[PrevNodePointer].setPointer(NewNodePointer)
                 self.__LinkedList[NewNodePointer].setPointer(ThisNodePointer)
 
+    def FindNode(self, Value):
+            ThisNodePointer = self.__StartPointer
+            while ThisNodePointer != NullPointer:
+                if self.__LinkedList[ThisNodePointer].getData() == Value:
+                    return ThisNodePointer
+                else:
+                    ThisNodePointer = self.__LinkedList[ThisNodePointer].getPointer()
+            return NullPointer
 
+    def DeleteNode(self, Value):
+        # Check if list contain any nodes
+        if self.__StartPointer == NullPointer:
+            print("List is empty, cannot delete")
+            return
+        else:
+            ThisNodePointer = self.__StartPointer
+            # while it is NOT the end of the list and the to-be deleted node is not found yet
+            while ThisNodePointer != NullPointer and self.__LinkedList[ThisNodePointer].getData() != Value:
+                PrevNodePointer = ThisNodePointer
+                ThisNodePointer = self.__LinkedList[ThisNodePointer].getPointer()
+            # Reached the end of the list
+            if ThisNodePointer == NullPointer:
+                print(f"Node with value {Value} has not been found")
+            else:
+                # Found at the start of the list
+                if ThisNodePointer == self.__StartPointer:
+                    self.__LinkedList[ThisNodePointer].setData(None)
+                    self.__StartPointer = self.__LinkedList[ThisNodePointer].getPointer()
+                else:
+                    self.__LinkedList[ThisNodePointer].setData(None)
+                    self.__LinkedList[PrevNodePointer].setPointer(self.__LinkedList[ThisNodePointer].getPointer())
 
+                # Move the deleted node into heap & change the start position of heap
+                self.__LinkedList[ThisNodePointer].setPointer(self.__HeapStartPointer)
+                self.__HeapStartPointer = ThisNodePointer
 
     def OutputLinkedList(self):
         ThisNodePointer = self.__StartPointer
@@ -106,11 +141,47 @@ class LinkedList:
             ThisNodePointer = self.__LinkedList[ThisNodePointer].getPointer()
         print()
 
+    def __ReverseLinkedList(self, CurrentPosition):
+        if CurrentPosition == NullPointer:
+            return
+        else:
+            self.__ReverseLinkedList(self.__LinkedList[CurrentPosition].getPointer())
+            print(self.__LinkedList[CurrentPosition].getData(), end=" ")
 
-MyLinkedList = LinkedList()
-MyLinkedList.InsertBeginning(10)
-MyLinkedList.InsertBeginning(20)
-MyLinkedList.InsertBeginning(30)
-MyLinkedList.OutputLinkedList()
+    def ReversedLinkedList(self):
+        self.__ReverseLinkedList(self.__StartPointer)
+        print()
 
+
+# MyLinkedList = LinkedList()
+#
+# MyLinkedList.InsertEnd(50)
+# MyLinkedList.InsertEnd(60)
+# MyLinkedList.InsertEnd(70)
+# MyLinkedList.InsertEnd(80)
+# MyLinkedList.InsertBeginning(20)
+# MyLinkedList.InsertBeginning(10)
+# MyLinkedList.InsertNode(30)
+# MyLinkedList.InsertNode(40)
+# MyLinkedList.InsertNode(90)
+# MyLinkedList.InsertBeginning(5)
+# MyLinkedList.InsertNode(300)
+# MyLinkedList.DeleteNode(50)
+# MyLinkedList.InsertNode(300)
+# MyLinkedList.DeleteNode(5)
+# MyLinkedList.DeleteNode(10)
+# MyLinkedList.DeleteNode(20)
+# MyLinkedList.InsertBeginning(20)
+# MyLinkedList.InsertBeginning(10)
+# MyLinkedList.InsertEnd(100)
+# MyLinkedList.DeleteNode(300)
+# MyLinkedList.InsertNode(50)
+# MyLinkedList.DeleteNode(10)
+# MyLinkedList.DeleteNode(100)
+#
+# MyLinkedList.OutputLinkedList()
+# print(MyLinkedList.FindNode(80))
+# print(MyLinkedList.FindNode(50))
+# MyLinkedList.ReversedLinkedList()
+#
 

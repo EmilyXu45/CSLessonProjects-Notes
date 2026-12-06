@@ -154,7 +154,7 @@ class LinkedList:
 
 
 # MyLinkedList = LinkedList()
-#
+
 # MyLinkedList.InsertEnd(50)
 # MyLinkedList.InsertEnd(60)
 # MyLinkedList.InsertEnd(70)
@@ -178,10 +178,9 @@ class LinkedList:
 # MyLinkedList.InsertNode(50)
 # MyLinkedList.DeleteNode(10)
 # MyLinkedList.DeleteNode(100)
-#
+
 # MyLinkedList.OutputLinkedList()
 # print(MyLinkedList.FindNode(80))
 # print(MyLinkedList.FindNode(50))
 # MyLinkedList.ReversedLinkedList()
-#
 

@@ -1,0 +1,109 @@
+TYPE TstudentRecord
+    DECLARE name : STRING
+    DECLARE registerNumber : INTEGER
+    DECLARE dateOfBirth : DATE
+    DECLARE fullTime : BOOLEAN
+ENDTYPE
+
+#=============================================================================
+# The algorithm written in pseudocode below stores the
+# student records sequentially in a serial file as they are input.
+#=============================================================================
+DECLARE studentRecord : ARRAY[1:50] OF TstudentRecord
+DECLARE studentFile : STRING
+DECLARE counter : INTEGER
+DECLARE Finished : BOOLEAN
+
+counter <- 1
+Finished <- FALSE
+studentFile <- "studentFile.dat"
+
+# 1. 打开随机文件并写入记录
+OPENFILE studentFile FOR RANDOM
+
+REPEAT
+    OUTPUT "Please enter student details"
+    OUTPUT "Please enter student name (or press Enter to finish)"
+    INPUT studentRecord[counter].name
+
+    IF studentRecord[counter].name <> "" THEN
+        OUTPUT "Please enter student's register number"
+        INPUT studentRecord[counter].registerNumber
+        OUTPUT "Please enter student's date of birth"
+        INPUT studentRecord[counter].dateOfBirth
+        OUTPUT "Please enter TRUE for full-time or FALSE for part-time"
+        INPUT studentRecord[counter].fullTime
+
+        SEEK studentFile, counter
+        PUTRECORD studentFile, studentRecord[counter]
+        counter <- counter + 1
+    ELSE
+        // 用户输入空名字，触发结束标志
+        Finished <- TRUE
+    ENDIF
+# 当用户输入结束 OR 数组已存满50条记录时，安全退出循环
+UNTIL (Finished = TRUE) OR (counter > 50)
+
+CLOSEFILE studentFile
+
+# 2. 重新打开文件读取并验证内容
+OUTPUT "The file contains these records:"
+OPENFILE studentFile FOR RANDOM
+counter <- 1
+
+# 使用前测试循环 WHILE NOT EOF，杜绝空文件读取报错
+WHILE NOT EOF(studentFile) AND (counter <= 50) DO
+    SEEK studentFile, counter
+    GETRECORD studentFile, studentRecord[counter]
+    OUTPUT studentRecord[counter].name, " | ", studentRecord[counter].registerNumber, " | ", studentRecord[counter].dateOfBirth, " | ", studentRecord[counter].fullTime
+    counter <- counter + 1
+ENDWHILE
+
+CLOSEFILE studentFile
+
+#=======================================================================================================
+DECLARE studentRecord : TstudentRecord
+DECLARE newStudentRecord : TstudentRecord
+DECLARE studentFile : STRING
+DECLARE newStudentFile : STRING
+DECLARE recordAddedFlag : BOOLEAN
+
+recordAddedFlag ← FALSE
+studentFile ← "studentFile.dat"
+newStudentFile ← "newStudentFile.dat"
+
+OPENFILE newStudentFile FOR RANDOM
+OPENFILE studentFile FOR RANDOM
+
+OUTPUT "Please enter student details"
+OUTPUT "Please enter student name"
+INPUT newStudentRecord.name
+OUTPUT "Please enter student's register number"
+INPUT newStudentRecord.registerNumber
+OUTPUT "Please enter student's date of birth"
+INPUT newStudentRecord.dateOfBirth
+OUTPUT "Please enter True for full-time or False for part-time"
+INPUT newStudentRecord.fullTime
+
+WHILE NOT recordAddedFlag AND NOT EOF(studentFile)
+    GETRECORD studentFile, studentRecord
+    IF newStudentRecord.registerNumber > studentRecord.registerNumber THEN
+        PUTRECORD newStudentFile, studentRecord
+    ELSE
+        PUTRECORD newStudentFile, newStudentRecord
+        PUTRECORD newStudentFile, studentRecord
+        recordAddedFlag ← TRUE
+    ENDIF
+ENDWHILE
+
+IF NOT recordAddedFlag THEN
+    PUTRECORD newStudentFile, newStudentRecord
+ELSE
+    WHILE NOT EOF(studentFile)
+        GETRECORD studentFile, studentRecord
+        PUTRECORD newStudentFile, studentRecord
+    ENDWHILE
+ENDIF
+
+CLOSEFILE studentFile
+CLOSEFILE newStudentFile

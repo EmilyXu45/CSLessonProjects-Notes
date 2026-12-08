@@ -1,5 +1,0 @@
-101, Alice, 85
-105, Bob, 90
-112, Charlie, 78
-120, Diana, 92
-126, Kate, 34

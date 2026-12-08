@@ -1,5 +1,7 @@
+import os
+
 class Student():
-    def __init__(self, StudentID, StudentName, StudentScore):
+    def __init__(self, StudentID=0, StudentName="", StudentScore=0):
         self.__StudentID = StudentID
         self.__StudentName = StudentName
         self.__StudentScore = StudentScore
@@ -15,40 +17,45 @@ def InsertStudent():
     ID = int(input("Enter student ID: "))
     Name = input("Enter student name: ")
     Score = int(input("Enter student score: "))
-    NewStudentRecord = f"{ID}, {Name}, {Score}\n"
+    NewStudentRecord = (f"{ID}, {Name}, {Score} \n")
     NewStudent = Student(ID, Name, Score)
 
+
+    NewStudentFile = open("NewStudentFile.txt", "w")
     recordAddedFlag = False
-    studentFile = open("studentFile.txt", "r")
-    NewStudentFile = open("newStudentFile.txt", "w")
 
     try:
-        line = studentFile.readline()
-        while line != "" and not recordAddedFlag:
-            parts = line.split(",")
-            CurrentStudentID = parts[0]
-
-            if NewStudent.GetStudentID() > int(CurrentStudentID):
-                NewStudentFile.write(line.strip() + "\n")
-            else:
-                NewStudentFile.write(NewStudentRecord)
-                NewStudentFile.write(line.strip() + "\n")
-                recordAddedFlag = True
-
+        with open("studentFile.txt", "r") as studentFile:
             line = studentFile.readline()
+            while line != "" and not recordAddedFlag:
+                parts = line.split(",")
+                CurrentStudentID = parts[0]
 
-        if not recordAddedFlag:
-            NewStudentFile.write(NewStudentRecord)
-        else:
-            while line != "":
-                NewStudentFile.write(line.strip() + "\n")
+                if NewStudent.GetStudentID() > int(CurrentStudentID):
+                    NewStudentFile.write(line)
+                else:
+                    NewStudentFile.write(NewStudentRecord)
+                    NewStudentFile.write(line)
+                    recordAddedFlag = True
+
                 line = studentFile.readline()
+
+            if not recordAddedFlag:
+                NewStudentFile.write(NewStudentRecord)
+            else:
+                while line != "":
+                    NewStudentFile.write(line)
+                    line = studentFile.readline()
 
     except FileNotFoundError:
         print("File not found")
+        NewStudentFile.write(NewStudentRecord)
 
-    studentFile.close()
     NewStudentFile.close()
+
+    if os.path.exists("studentFile.txt"):
+        os.remove("studentFile.txt")
+    os.rename("NewStudentFile.txt", "studentFile.txt")
 
 while True:
     reply = input("Continue program Y/N: ")
